@@ -1,0 +1,334 @@
+$primary-color: #458FF6;
+$color: #7D7987;
+$font-stack: "Mulish", sans-serif;
+$font-size: 18px;
+$transition: .5s;
+$text-align: center;
+
+@mixin btn($bg-color: $primary-color, $border: 0, $color-btn: #fff) {
+    padding: 20px 40px;
+    border-radius: 40px;
+    font-weight: 700;
+    background-color: $bg-color;
+    color: $color-btn;
+    border: $border;
+    cursor: pointer;
+}
+
+@mixin title($title-size: 48px) {
+    font-family: $font-stack;
+    font-weight: 700;
+    font-size: $title-size;
+}
+
+@mixin text($text-size: $font-size) {
+    color: $color;
+    font-size: $text-size;
+}
+
+@mixin flex($align-items: center, $justify-content: center, $gap: 20px) {
+    display: flex;
+    align-items: $align-items;
+    justify-content: $justify-content;
+    gap: $gap;
+}
+
+@mixin grid($columns: 3, $gap: 20px) {
+    display: grid;
+    grid-template-columns: repeat($columns, 1fr);
+    gap: $gap;
+}
+
+@mixin container($margin: 0px, $padding: 0px) {
+    margin: $margin;
+    padding: $padding;
+}
+
+@mixin line($width: 5%) {
+    background-color: #000;
+    height: 2px;
+    width: $width;
+}
+
+body {
+    margin: 0;
+
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    ul {
+        list-style-type: none;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    header {
+        @include container(20px 120px, 0);
+
+        .nav {
+            @include flex(center, space-between, 25px);
+
+            .list {
+                @include flex()
+            }
+
+            .list li a {
+                font-size: $font-size;
+                color: #000;
+                transition: $transition;
+            }
+
+            .list li a:hover {
+                color: $primary-color;
+            }
+        }
+    }
+
+    main {
+        @include container(80px 120px, 0);
+        @include flex(center, space-between, 100px);
+
+        h1 {
+            @include title();
+            @include container(0px 0px 25px 0px, );
+        }
+
+        p {
+            @include text(21px);
+            @include container(0px 0px 45px 0px, );
+        }
+
+        .btn {
+            @include btn();
+            transition: $transition
+        }
+
+        .btn:hover {
+            background-color: #013174;
+        }
+
+        .circle {
+            position: absolute;
+            left: 0;
+            top: 100px;
+        }
+    }
+
+    section {
+        position: relative;
+
+        h1 {
+            text-align: $text-align;
+        }
+
+        .line {
+            @include line(10%);
+            @include container(10px auto, )
+        }
+
+        .text {
+            color: $color;
+            width: 50%;
+            text-align: $text-align;
+
+            @include container(30px auto, );
+        }
+
+        .cards {
+            @include container (100px 120px 50px 120px, );
+            @include grid(3, 35px);
+
+            .card {
+                @include container(0, 50px 30px);
+                background-color: #fff;
+                -webkit-box-shadow: 1px 2px 13px 6px #B3B3B3;
+                box-shadow: 1px 2px 13px 6px #B3B3B3;
+                border-radius: 15px;
+                width: 300px;
+
+                img {
+                    height: 10vh;
+                }
+
+                h2 {
+                    @include container(10px 0, )
+                }
+
+                p {
+                    color: $color;
+                }
+            }
+        }
+
+        .bg {
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: -1;
+        }
+
+        .circle2 {
+            position: absolute;
+            top: 450px;
+            right: 100px;
+            z-index: -1;
+        }
+
+        .btnContainer {
+            text-align: $text-align;
+
+            .btn {
+                @include btn(#fff, 1px solid $primary-color, $primary-color);
+                transition: $transition;
+            }
+
+            .btn:hover {
+                color: #fff;
+                background-color: $primary-color;
+            }
+        }
+    }
+
+    .section2,
+    .section3 {
+        @include container(50px 120px, );
+        @include flex(center, space-between, 50px);
+
+        .line {
+            @include container(25px 0, );
+            @include line(20%);
+        }
+
+        p {
+            color: $color;
+            width: 70%;
+            @include container(0px 0px 35px 0px, )
+        }
+
+        .btn {
+            @include btn(#fff, 1px solid $primary-color, $primary-color);
+            transition: $transition;
+        }
+
+        .btn:hover {
+            color: #fff;
+            background-color: $primary-color;
+        }
+    }
+
+    .section4 {
+        @include container(0px 120px, );
+        position: relative;
+
+        .circle3 {
+            position: absolute;
+            top: 50px;
+            left: -50px;
+            z-index: -1;
+        }
+
+        .bg2 {
+            position: absolute;
+            top: 0;
+            z-index: -1;
+            right: 0;
+        }
+
+        h1 {
+            text-align: $text-align;
+        }
+
+        .line {
+            @include line(15%);
+            @include container(10px auto 50px auto, );
+        }
+
+        .btnContainer {
+            text-align: $text-align;
+        }
+
+        .btn {
+            @include btn(#fff, 1px solid $primary-color, $primary-color);
+            transition: $transition;
+        }
+
+        .btn:hover {
+            color: #fff;
+            background-color: $primary-color;
+        }
+
+        .cards2 {
+            @include flex(center, space-between, 50px);
+            @include container(0px 0px 50px 0px, );
+
+            .card2 {
+                background-color: #fff;
+
+                .card2Text {
+                    width: 300px;
+                    @include container(0, 25px);
+                    -webkit-box-shadow: 1px 2px 13px 6px #B3B3B3;
+                    box-shadow: 1px 2px 13px 6px #B3B3B3;
+                    border-bottom-left-radius: 20px;
+                    border-bottom-right-radius: 20px;
+
+                    p {
+                        @include container(10px 0, );
+                        color: $color;
+                    }
+
+                    div {
+                        @include flex(center, start, 10px);
+                        cursor: pointer;
+
+                        p {
+                            color: $primary-color;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    footer {
+        @include container(150px 0px 0px 0px, 50px 120px);
+        background: #67C3F3;
+        position: relative;
+        background: linear-gradient(180deg, rgba(103, 195, 243, 1) 0%, rgba(90, 152, 242, 1) 100%);
+        color: #fff;
+
+        .nav {
+            @include flex(top, space-between, 50px);
+
+            li {
+                width: 100%;
+
+                .info {
+                    @include container(25px 0,)
+                }
+            }
+
+            .list {
+                @include flex();
+                flex-direction: column;
+                font-size: $font-size;
+                cursor: pointer;
+
+                li:first-child {
+                    font-size: 24px;
+                    font-weight: 800;
+                }
+            }
+        }
+
+        .circle {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+    }
+}
